@@ -49,7 +49,16 @@ function Routes() {
   const [location] = useLocation();
 
   if (status === "loading") return <Splash />;
-  if (status === "error") return <Splash message={errorMessage} onRetry={retry} />;
+  if (status === "error") {
+    return (
+      <>
+        <div role="alert" className="notice">
+          {errorMessage} <button type="button" onClick={retry}>Thử kết nối lại</button>
+        </div>
+        {location === "/dang-ky" ? <RegisterPage /> : <LoginPage />}
+      </>
+    );
+  }
 
   if (status === "anon") {
     return (
