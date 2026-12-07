@@ -1,0 +1,119 @@
+/*
+ * Hệ thiết kế "vở ô ly": giấy kẻ ô, mực tím, lề đỏ.
+ * Mọi màu đi qua biến CSS; chế độ tối khai báo 2 lần (theo hệ thống và theo nút chuyển) vì CSS không có mixin.
+ * Màu biểu đồ (--s-*) đã chạy bộ kiểm tra CVD/tương phản của dataviz trên đúng nền của chế độ đó.
+ */
+:root {
+  color-scheme: light;
+
+  --font-display: "Bricolage Grotesque Variable", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-hero: clamp(2.6rem, 6vw, 3.75rem);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --paper: #f4f3f9;
+  --grid: rgba(98, 74, 214, 0.08);
+  --surface: #ffffff;
+  --surface-2: #faf9fd;
+  --ink: #1b1932;
+  --ink-2: #5a5873;
+  --ink-3: #7c7a94;
+  --line: #e7e5f1;
+  --line-strong: #cfccdf;
+  --shadow: 0 1px 2px rgba(27, 25, 50, 0.04), 0 8px 24px -12px rgba(27, 25, 50, 0.12);
+
+  --accent: #5b3fd6;
+  --accent-hover: #4d32c2;
+  --on-accent: #ffffff;
+  --accent-text: #4b2fc0;
+  --accent-wash: #eeebfc;
+  --margin: #e5484d;
+
+  --good-text: #006c10;
+  --good-wash: #e6f6ea;
+  --warn: #fbb315;
+  --warn-text: #8a5300;
+  --warn-wash: #fff4d6;
+  --danger: #dc3c3d;
+  --danger-solid: #d03536; /* nền nút có chữ trắng: 4,95:1 (--danger đứng một mình chỉ đạt 4,41:1) */
+  --danger-text: #b72829;
+  --danger-wash: #fdecec;
+
+  /* biểu đồ */
+  --s-expense: #6a4ce2;
+  --s-income: #00b894;
+  --track: color-mix(in srgb, var(--s-expense) 14%, var(--surface));
+  --chart-grid: #ebe9f3;
+  --chart-axis: #cbc8dc;
+  --on-fill: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper: #0f0e19;
+    --grid: rgba(160, 140, 255, 0.06);
+    --surface: #1a1928;
+    --surface-2: #201f31;
+    --ink: #ecebf7;
+    --ink-2: #a3a1bd;
+    --ink-3: #8583a0;
+    --line: #2b2942;
+    --line-strong: #3d3b5a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --accent: #6a4ce2;
+    --accent-hover: #7b60ea;
+    --accent-text: #b3a6f7;
+    --accent-wash: #28234d;
+    --margin: #ef5a5f;
+    --good-text: #53c556;
+    --good-wash: #14301b;
+    --warn-text: #f5c04a;
+    --warn-wash: #392e12;
+    --danger-text: #ff8587;
+    --danger-wash: #3a1b1f;
+    --s-expense: #9887ef;
+    --s-income: #00a888;
+    --chart-grid: #2a2840;
+    --chart-axis: #45425f;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f0e19;
+  --grid: rgba(160, 140, 255, 0.06);
+  --surface: #1a1928;
+  --surface-2: #201f31;
+  --ink: #ecebf7;
+  --ink-2: #a3a1bd;
+  --ink-3: #8583a0;
+  --line: #2b2942;
+  --line-strong: #3d3b5a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --accent: #6a4ce2;
+  --accent-hover: #7b60ea;
+  --accent-text: #b3a6f7;
+  --accent-wash: #28234d;
+  --margin: #ef5a5f;
+  --good-text: #53c556;
+  --good-wash: #14301b;
+  --warn-text: #f5c04a;
+  --warn-wash: #392e12;
+  --danger-text: #ff8587;
+  --danger-wash: #3a1b1f;
+  --s-expense: #9887ef;
+  --s-income: #00a888;
+  --chart-grid: #2a2840;
+  --chart-axis: #45425f;
+}

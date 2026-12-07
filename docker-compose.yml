@@ -1,0 +1,59 @@
+# Ledgerly + CSDL trên một máy. Chạy:   cp .env.example .env   (điền DB_PASSWORD, DB_ROOT_PASSWORD)   rồi   docker compose up -d --build
+#
+# CSDL mặc định là MariaDB 10.11 vì đây là phiên bản mã nguồn này đã được kiểm thử đầy đủ.
+# Muốn dùng MySQL: đổi `image` thành mysql:8.4 và `MARIADB_*` thành `MYSQL_*` (xem docs/DEPLOY.md).
+
+services:
+  app:
+    build: .
+    image: ledgerly:1.0.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    # Mặc định chỉ mở ở 127.0.0.1: đặt Nginx/Caddy phía trước để có HTTPS. Đừng mở thẳng ra Internet qua http.
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: "mysql://ledgerly:${DB_PASSWORD:?Hãy đặt DB_PASSWORD trong .env}@db:3306/ledgerly"
+      COOKIE_SECURE: "${COOKIE_SECURE:-true}"
+      TRUST_PROXY: "${TRUST_PROXY:-1}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-true}"
+      APP_TIMEZONE: "${APP_TIMEZONE:-Asia/Ho_Chi_Minh}"
+      SESSION_DAYS: "${SESSION_DAYS:-30}"
+    read_only: true # ứng dụng không ghi đĩa; tệp tạm (nếu có) vào tmpfs
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ledgerly
+      MARIADB_USER: ledgerly
+      MARIADB_PASSWORD: "${DB_PASSWORD:?Hãy đặt DB_PASSWORD trong .env}"
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?Hãy đặt DB_ROOT_PASSWORD trong .env}"
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --sql-mode=ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+    volumes:
+      - db-data:/var/lib/mysql
+    # Không mở cổng 3306 ra ngoài: chỉ container app trong cùng mạng compose truy cập được CSDL.
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  db-data:
