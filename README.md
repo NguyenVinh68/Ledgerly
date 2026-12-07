@@ -8,6 +8,12 @@
 
 Mã nguồn này **tự chứa**: không gọi dịch vụ bên ngoài nào (không CDN, không Google Fonts, không đăng nhập qua bên thứ ba, không gửi email). Bạn chỉ cần Node.js và một CSDL MySQL/MariaDB.
 
+## Bản chạy trực tuyến
+
+- [Mở Ledgerly](https://ledgerly-beige-kappa.vercel.app)
+- [Kiểm tra kết nối cơ sở dữ liệu](https://ledgerly-beige-kappa.vercel.app/api/health)
+- [Kết quả kiểm thử và build](https://github.com/NguyenVinh68/Ledgerly/actions/workflows/checks.yml)
+
 ## Mục lục
 
 [Tính năng](#tính-năng) · [Công nghệ](#công-nghệ) · [Cài đặt](#chạy-thử-trên-máy-bạn) · [Kiểm thử](#chạy-kiểm-thử) · [Vercel](#vercel) · [Cấu trúc](#cấu-trúc-thư-mục) · [API](docs/API.md)
