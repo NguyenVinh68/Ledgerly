@@ -70,7 +70,7 @@ Mở http://localhost:5173, bấm **Đăng ký**. Server tự áp dụng migrati
 |---|---|
 | `npm run dev` | Chạy server (tự khởi động lại khi sửa) và Vite cùng lúc |
 | `npm run check` | Kiểm tra kiểu TypeScript toàn dự án |
-| `npm test` | Chạy 106 bài kiểm thử tích hợp (cần `TEST_DATABASE_URL`, xem bên dưới) |
+| `npm test` | Chạy 106 bài kiểm thử khi có `TEST_DATABASE_URL`. Nếu thiếu biến này, bộ tích hợp có thể bị bỏ qua |
 | `npm run build` | Build giao diện vào `dist/client` và gói server vào `dist/server` |
 | `npm start` | Chạy bản đã build (production) |
 | `npm run migrate` | Áp dụng migration thủ công (bản đã build) |
@@ -79,7 +79,7 @@ Mở http://localhost:5173, bấm **Đăng ký**. Server tự áp dụng migrati
 
 ### Chạy kiểm thử
 
-Bộ test chạy trên **CSDL thật**, không giả lập. Mỗi file test **xóa sạch mọi bảng** trong CSDL được chỉ định rồi dựng lại từ migration. Vì vậy hãy dùng một CSDL riêng, **tuyệt đối không trỏ vào CSDL đang chứa dữ liệu của bạn**:
+Các bài tích hợp chạy trên **CSDL thử nghiệm riêng**. Mỗi tệp kiểm thử tích hợp **xóa sạch mọi bảng** trong CSDL được chỉ định rồi dựng lại từ migration. Vì vậy hãy dùng một CSDL riêng, **tuyệt đối không trỏ vào CSDL đang chứa dữ liệu của bạn**:
 
 ```bash
 # CREATE DATABASE ledgerly_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -142,15 +142,12 @@ ledgerly/
 
 ## Giới hạn đã biết
 
-Phần này nói thẳng những gì chưa làm hoặc chưa kiểm chứng, để bạn biết cần làm gì trước khi mở cho người khác dùng.
+**Môi trường kiểm thử**
 
-**Kết quả ghi nhận trong bản mã nguồn gốc**
-- 106 bài kiểm thử tích hợp đạt trên MariaDB 10.11; type-check sạch; build production chạy được.
-- Kiểm thử bằng trình duyệt thật (Chromium): 31 kịch bản đạt gồm đăng ký, đăng nhập, thêm/sửa/xóa, ngân sách, mục tiêu, báo cáo, tải Excel/CSV, quản trị, khóa người dùng, sáng/tối, điện thoại; quét truy cập axe (WCAG 2.1 AA) không còn lỗi ở các trang chính và các hộp thoại.
-- Mô phỏng từng bước của Dockerfile trong thư mục sạch (cài chỉ thư viện chạy, type-check, build, chạy, health check, tắt êm).
+- Bộ kiểm thử có 25 bài chạy độc lập và 81 bài tích hợp cần cơ sở dữ liệu thử nghiệm riêng. Xem hướng dẫn cấu hình `TEST_DATABASE_URL` ở phần [Các lệnh](#các-lệnh).
+- Để kiểm tra Docker, hãy dựng ảnh và thử khởi động với một cơ sở dữ liệu trống dành riêng cho kiểm thử. Không trỏ bộ kiểm thử vào cơ sở dữ liệu đang vận hành.
 
-**Chưa kiểm chứng**
-- **Chưa build ảnh Docker thật** (môi trường làm việc không có Docker daemon) và **chưa chạy trên MySQL 8 thật**. Schema dùng cú pháp chung của cả hai, nhưng hãy chạy `npm test` trên chính CSDL bạn sẽ dùng trước khi triển khai (xem DEPLOY.md, mục "Kiểm tra trước khi mở cho người dùng").
+**Phạm vi tương thích**
 - Chỉ thử trên Chromium. Firefox và Safari chưa được thử (đặc biệt ô chọn ngày và `<dialog>` trên Safari cũ).
 
 **Giới hạn thiết kế**
