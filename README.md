@@ -1,92 +1,170 @@
-# Ledgerly
+# 💸 Ledgerly – Sổ thu chi cá nhân
 
-**Sổ thu chi cá nhân bằng tiếng Việt**
+<p align="center">
+  <strong>Ghi nhanh giao dịch · Giữ đúng ngân sách · Theo dõi mục tiêu</strong><br>
+  Ứng dụng quản lý tài chính cá nhân bằng React, Express và MySQL.
+</p>
 
-![React 19](https://img.shields.io/badge/React-19-149ECA) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6) ![Express 5](https://img.shields.io/badge/Express-5-333333) ![MySQL](https://img.shields.io/badge/MySQL-4479A1)
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7">
+  <img src="https://img.shields.io/badge/Express-5-24292F?logo=express&logoColor=white" alt="Express 5">
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" alt="Database MySQL">
+</p>
 
-Ứng dụng quản lý tài chính cá nhân: ghi thu/chi, đặt ngân sách theo danh mục, theo dõi mục tiêu tiết kiệm, xem báo cáo và xuất Excel/CSV/PDF. Giao diện tiếng Việt, có chế độ sáng/tối, dùng tốt trên điện thoại.
+<p align="center"><a href="https://ledgerly-beige-kappa.vercel.app"><strong>Xem bản demo ↗</strong></a></p>
 
-Mã nguồn này **tự chứa**: không gọi dịch vụ bên ngoài nào (không CDN, không Google Fonts, không đăng nhập qua bên thứ ba, không gửi email). Bạn chỉ cần Node.js và một CSDL MySQL/MariaDB.
+## 📖 Giới thiệu
 
-## Bản chạy trực tuyến
+Ledgerly giúp bạn trả lời hai câu hỏi hằng tháng. Mình đã chi bao nhiêu cho từng danh mục và còn bao nhiêu để dành cho mục tiêu sắp tới? Bạn có thể ghi một khoản thu hoặc chi, kiểm tra ngân sách, xem biểu đồ theo ngày và xuất báo cáo.
 
-- [Mở Ledgerly](https://ledgerly-beige-kappa.vercel.app)
-- [Kiểm tra kết nối cơ sở dữ liệu](https://ledgerly-beige-kappa.vercel.app/api/health)
-- [Kết quả kiểm thử và build](https://github.com/NguyenVinh68/Ledgerly/actions/workflows/checks.yml)
+Giao diện tiếng Việt hỗ trợ chế độ sáng và tối. Phông chữ và biểu đồ được phục vụ cùng ứng dụng. Dữ liệu của mỗi tài khoản nằm trong cơ sở dữ liệu do máy chủ kết nối.
 
-## Mục lục
+> Hãy dùng số liệu giả khi thử bản demo. Khi chạy kiểm thử tích hợp, luôn dùng cơ sở dữ liệu riêng vì bộ kiểm thử xóa các bảng trước khi tạo lại.
 
-[Tính năng](#tính-năng) · [Công nghệ](#công-nghệ) · [Cài đặt](#chạy-thử-trên-máy-bạn) · [Kiểm thử](#chạy-kiểm-thử) · [Vercel](#vercel) · [Cấu trúc](#cấu-trúc-thư-mục) · [API](docs/API.md)
+## 🧭 Mục lục
 
-## Tính năng
+- [Tính năng](#-tính-năng)
+- [Luồng theo dõi chi tiêu](#-luồng-theo-dõi-chi-tiêu)
+- [Công nghệ](#-công-nghệ)
+- [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
+- [Cài đặt và chạy](#-cài-đặt-và-chạy)
+- [Khu quản trị](#-khu-quản-trị)
+- [Cấu hình và an toàn](#-cấu-hình-và-an-toàn)
+- [Kiểm thử và đóng gói](#-kiểm-thử-và-đóng-gói)
+- [Triển khai và tài liệu](#-triển-khai-và-tài-liệu)
+- [Giới hạn hiện tại](#-giới-hạn-hiện-tại)
+- [Tác giả](#-tác-giả)
 
-| Nhóm | Có gì |
-|---|---|
-| Giao dịch | Thêm/sửa/xóa thu chi; nhập nhanh số tiền kiểu `50k`, `1,5tr`; tìm không dấu (`pho bo` ra "Phở bò"); lọc theo ngày, loại, danh mục; sắp xếp; phân trang; xuất CSV |
-| Tổng quan | Số dư còn lại trong tháng, tỷ lệ tiết kiệm so với mục tiêu, so sánh với tháng trước, dự báo chi cả tháng, biểu đồ 12 tháng và theo ngày, chi tiêu theo danh mục |
-| Ngân sách | Hạn mức theo danh mục và tháng, thanh tiến độ, cảnh báo sắp hết/vượt, "mỗi ngày nên chi tối đa", sao chép từ tháng trước |
-| Mục tiêu | Mục tiêu tiết kiệm có hạn chót, góp/rút tiền, lịch sử đóng góp (số dư luôn khớp lịch sử) |
-| Báo cáo | Chọn khoảng thời gian và danh mục; biểu đồ, top khoản chi lớn; tải **Excel (.xlsx)**, **CSV**, hoặc in thành **PDF** |
-| Danh mục | Tự tạo, đổi biểu tượng và màu; danh mục đang có giao dịch không bị xóa nhầm |
-| Tài khoản | Đăng ký/đăng nhập bằng email + mật khẩu; đổi mật khẩu; xuất toàn bộ dữ liệu JSON; xóa tài khoản |
-| Quản trị | Thống kê hệ thống, tìm người dùng, đổi vai trò, khóa/mở khóa (khóa là thu hồi phiên ngay) |
-| Thông báo | Chuông cảnh báo ngân sách sắp hết/vượt và mục tiêu sắp đến hạn |
-| Trải nghiệm | Sáng/tối/theo thiết bị không nháy màn hình khi tải; phím tắt `N` để thêm giao dịch; bàn phím và trình đọc màn hình dùng được |
+## ✨ Tính năng
 
-## Công nghệ
+| Khu vực | Chức năng |
+| --- | --- |
+| Giao dịch | Thêm, sửa và xóa khoản thu chi. Nhập nhanh `50k` hoặc `1,5tr`, tìm không dấu, lọc và xuất CSV |
+| Tổng quan | Xem số dư, tỷ lệ tiết kiệm, dự báo chi tiêu, biểu đồ 12 tháng và so sánh với tháng trước |
+| Ngân sách | Đặt hạn mức theo tháng và danh mục, sao chép từ tháng trước và xem mức chi còn lại mỗi ngày |
+| Mục tiêu | Đặt số tiền và hạn chót, ghi nhận các lần góp hoặc rút và xem lịch sử |
+| Báo cáo | Chọn khoảng thời gian, xem khoản chi lớn, tải Excel hoặc CSV và in thành PDF |
+| Danh mục | Đổi tên, màu và biểu tượng. Ứng dụng chặn xóa danh mục đang có giao dịch |
+| Tài khoản | Đăng ký, đổi mật khẩu, xuất dữ liệu JSON và xóa tài khoản |
+| Quản trị | Xem thống kê, tìm người dùng, thay đổi vai trò và khóa hoặc mở tài khoản |
+| Nhắc nhở | Cảnh báo khi ngân sách gần hết, đã vượt hạn mức hoặc mục tiêu sắp đến hạn |
 
-- **Server**: Node.js 22, Express 5, TypeScript, `mysql2`, `zod` (kiểm tra dữ liệu vào)
-- **CSDL**: MySQL 8 / MariaDB 10.5+, migration bằng SQL thuần
-- **Giao diện**: React 19, Vite, TanStack Query, wouter; biểu đồ vẽ tay bằng SVG (không thư viện biểu đồ); phông chữ tự host
-- **Bảo mật**: mật khẩu băm scrypt, phiên đăng nhập lưu trong CSDL, CSRF, CSP chặt, giới hạn tần suất (chi tiết ở [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
+### 🔄 Luồng theo dõi chi tiêu
 
-## Chạy thử trên máy bạn
+1. Đặt ngân sách tháng cho danh mục **Ăn uống**, chẳng hạn 2.000.000 đồng.
+2. Nhấn `N` để tạo giao dịch. Nhập `50k` cho bữa trưa và chọn đúng danh mục.
+3. Mở **Ngân sách**. Nếu đây là khoản chi duy nhất của danh mục trong tháng, bạn còn 1.950.000 đồng.
+4. Xem lại giao dịch trong **Báo cáo**, chọn khoảng ngày và tải bản Excel hoặc CSV.
+5. Khi để dành được tiền, ghi khoản đóng góp trong **Mục tiêu** để cập nhật tiến độ tiết kiệm.
 
-Cần: **Node.js ≥ 22** và một CSDL MySQL 8 hoặc MariaDB đang chạy.
+## 🧰 Công nghệ
 
-```bash
-# 1. Cài thư viện
+- **React 19, TypeScript và Vite 8** dựng giao diện, kết hợp Wouter để điều hướng và TanStack Query để truy vấn dữ liệu.
+- **Node.js, Express 5 và Zod** xử lý API và kiểm tra đầu vào.
+- **MySQL 8 hoặc MariaDB** lưu dữ liệu trong bảy bảng. Máy chủ dùng `mysql2` và các tệp SQL để cập nhật cấu trúc bảng.
+- **SVG** vẽ biểu đồ ngày, tháng, danh mục và tiến độ.
+- **Vitest** chạy kiểm thử đơn vị và tích hợp.
+
+## 🗂 Cấu trúc thư mục
+
+~~~text
+Ledgerly/
+├── client/src/
+│   ├── pages/                # Tổng quan, giao dịch, ngân sách, báo cáo và quản trị
+│   ├── components/           # Nhập giao dịch, chọn kỳ và danh mục
+│   └── charts/               # Biểu đồ SVG
+├── server/
+│   ├── index.ts              # Cập nhật bảng và mở máy chủ
+│   ├── app.ts                # Middleware và các nhóm API
+│   ├── auth/                 # Mật khẩu, phiên đăng nhập và phân quyền
+│   ├── routes/               # Nghiệp vụ theo từng nhóm chức năng
+│   ├── lib/                  # Truy vấn, kiểm tra dữ liệu, CSV và Excel
+│   └── cli.ts                # Quản trị từ dòng lệnh
+├── shared/                   # Kiểu dữ liệu và phép tính dùng chung
+├── db/migrations/            # Lược đồ MySQL
+├── api/index.mjs             # Điểm vào trên Vercel
+├── tests/                    # Kiểm thử
+└── docs/                     # API, kiến trúc, triển khai và bài tập
+~~~
+
+## 🚀 Cài đặt và chạy
+
+### Yêu cầu
+
+Node.js 22.12 trở lên hoặc Node.js 24, npm và MySQL 8 hoặc MariaDB 10.5 trở lên.
+
+### 1. Tải mã nguồn
+
+~~~bash
+git clone https://github.com/NguyenVinh68/Ledgerly.git
+cd Ledgerly
 npm ci
+~~~
 
-# 2. Tạo CSDL rỗng (đăng nhập MySQL bằng tài khoản có quyền, ví dụ: mysql -u root -p)
-#    CREATE DATABASE ledgerly CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-#    CREATE USER 'ledgerly'@'localhost' IDENTIFIED BY 'mat-khau-cua-ban';
-#    GRANT ALL ON ledgerly.* TO 'ledgerly'@'localhost';
+### 2. Tạo cơ sở dữ liệu
 
-# 3. Cấu hình
-cp .env.example .env        # rồi sửa DATABASE_URL cho đúng; để thử trên máy hãy đặt NODE_ENV=development
+Trong MySQL, tạo một cơ sở dữ liệu riêng và cấp cho tài khoản ứng dụng quyền tạo bảng, cập nhật cấu trúc và đọc ghi dữ liệu trong phạm vi đó.
 
-# 4. Chạy (server ở :3000, giao diện ở :5173 và tự proxy /api sang server)
+~~~sql
+CREATE DATABASE ledgerly CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+~~~
+
+### 3. Cấu hình kết nối
+
+Sao chép [.env.example](.env.example) thành `.env` tại thư mục gốc. Thay tên người dùng và mật khẩu mẫu bằng thông tin kết nối cục bộ của bạn.
+
+~~~dotenv
+NODE_ENV=development
+DATABASE_URL=mysql://USER:PASSWORD@localhost:3306/ledgerly
+~~~
+
+Nếu mật khẩu chứa ký tự đặc biệt như `@` hoặc `#`, hãy mã hóa chúng theo định dạng URL.
+
+### 4. Chạy ứng dụng
+
+~~~bash
 npm run dev
-```
+~~~
 
-Mở http://localhost:5173, bấm **Đăng ký**. Server tự áp dụng migration khi khởi động nên bạn không cần chạy lệnh tạo bảng. Muốn tài khoản của mình là quản trị viên, đặt `ADMIN_EMAIL=email-cua-ban` trong `.env` **trước khi** đăng ký.
+Express chạy trên cổng `3000` và tự áp dụng migration trừ khi đặt `AUTO_MIGRATE=false`. Vite chuyển tiếp các yêu cầu `/api` tới Express. Mở [giao diện](http://localhost:5173), chọn **Đăng ký** rồi thử ghi một giao dịch. Có thể kiểm tra kết nối tại [API cục bộ](http://localhost:3000/api/health).
 
-> Khi chạy `NODE_ENV=production` qua `http://` thuần (không phải `localhost`), trình duyệt sẽ không lưu cookie đăng nhập vì cookie có cờ `Secure`. Đây là cố ý; xem [docs/DEPLOY.md](docs/DEPLOY.md).
+## 🔐 Khu quản trị
 
-## Các lệnh
+Với bản chạy riêng trên máy, có thể đặt `ADMIN_EMAIL` trong `.env` **trước khi đăng ký** tài khoản đó. Khi mở đăng ký công khai, hãy để trống biến này và cấp quyền từ máy chủ.
 
-| Lệnh | Việc |
-|---|---|
-| `npm run dev` | Chạy server (tự khởi động lại khi sửa) và Vite cùng lúc |
-| `npm run check` | Kiểm tra kiểu TypeScript toàn dự án |
-| `npm test` | Chạy 106 bài kiểm thử khi có `TEST_DATABASE_URL`. Nếu thiếu biến này, bộ tích hợp có thể bị bỏ qua |
-| `npm run build` | Build giao diện vào `dist/client` và gói server vào `dist/server` |
-| `npm start` | Chạy bản đã build (production) |
-| `npm run migrate` | Áp dụng migration thủ công (bản đã build) |
-| `npm run create-admin -- email "Tên"` | Tạo hoặc nâng quyền một quản trị viên (mật khẩu nhập ẩn) |
-| `npm run reset-password -- email` | Đặt lại mật khẩu cho người quên và đăng xuất mọi thiết bị của họ |
+Sau khi chạy `npm run build`, người quản trị máy chủ có thể dùng hai lệnh sau. Chỉ chạy lệnh phù hợp với tác vụ cần thực hiện.
 
-### Chạy kiểm thử
+~~~bash
+npm run create-admin -- admin@example.com "Quản trị viên"
+npm run reset-password -- user@example.com
+~~~
 
-Các bài tích hợp chạy trên **CSDL thử nghiệm riêng**. Mỗi tệp kiểm thử tích hợp **xóa sạch mọi bảng** trong CSDL được chỉ định rồi dựng lại từ migration. Vì vậy hãy dùng một CSDL riêng, **tuyệt đối không trỏ vào CSDL đang chứa dữ liệu của bạn**:
+Lệnh đầu tạo hoặc nâng quyền quản trị viên. Lệnh thứ hai đặt lại mật khẩu và thu hồi các phiên của tài khoản được chọn. Nhập mật khẩu ở lời nhắc ẩn.
 
-```bash
-# CREATE DATABASE ledgerly_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-TEST_DATABASE_URL=mysql://ledgerly:mat-khau@localhost:3306/ledgerly_test npm test
-```
+## ⚙ Cấu hình và an toàn
 
-## Triển khai lên web
+- Máy chủ băm mật khẩu bằng scrypt, lưu phiên trong cơ sở dữ liệu và kiểm tra CSRF với yêu cầu thay đổi dữ liệu.
+- Giữ `DATABASE_URL` và mật khẩu ngoài Git. Dùng HTTPS khi triển khai để trình duyệt gửi cookie có cờ `Secure`.
+- Đặt `TRUST_PROXY` theo số lớp proxy thực tế. Điều chỉnh `DB_POOL_SIZE` theo giới hạn kết nối của cơ sở dữ liệu.
+- Tệp JSON, CSV và Excel có thể chứa lịch sử thu chi cá nhân. Chỉ lưu ở nơi người sở hữu có quyền truy cập.
+
+## 🧪 Kiểm thử và đóng gói
+
+| Lệnh | Mục đích |
+| --- | --- |
+| `npm run check` | Kiểm tra kiểu TypeScript |
+| `npm test` | Chạy Vitest. Các bài tích hợp cần `TEST_DATABASE_URL` |
+| `npm run build` | Tạo `dist/client` và `dist/server` |
+| `npm start` | Mở bản đã biên dịch |
+| `npm run migrate:dev` | Áp dụng migration trực tiếp từ mã TypeScript |
+| `npm run migrate` | Áp dụng migration từ bản đã biên dịch |
+
+> **Cảnh báo mất dữ liệu** · [Mã chuẩn bị kiểm thử](tests/helpers.ts) xóa các bảng trong cơ sở dữ liệu được chỉ định. Chỉ đặt `TEST_DATABASE_URL` sau khi đã tạo một cơ sở dữ liệu thử nghiệm riêng, chẳng hạn `ledgerly_test`. Không dùng cùng đích với `DATABASE_URL`.
+
+[Xem kết quả trên GitHub Actions](https://github.com/NguyenVinh68/Ledgerly/actions/workflows/checks.yml)
+
+## ☁ Triển khai và tài liệu
 
 ### Vercel
 
@@ -97,68 +175,27 @@ TEST_DATABASE_URL=mysql://ledgerly:mat-khau@localhost:3306/ledgerly_test npm tes
 
 Vercel phục vụ giao diện từ `dist/client` và chuyển tuyến `/api/*` tới Express. Mỗi phiên bản hàm có pool MySQL và bộ đếm giới hạn tần suất riêng. Đặt `DB_POOL_SIZE` theo số kết nối mà máy chủ cho phép. Chạy migration khi cập nhật schema.
 
-### Docker hoặc VPS
+### Docker và máy chủ riêng
 
-Có hai đường, chi tiết từng bước nằm ở **[docs/DEPLOY.md](docs/DEPLOY.md)**:
+Với Docker Compose, điền cấu hình trong `.env` rồi chạy `docker compose up -d --build`. Nếu chạy trực tiếp trên máy chủ, cài thư viện, biên dịch và dùng `npm start`. Xem [hướng dẫn triển khai](docs/DEPLOY.md) để cấu hình HTTPS và sao lưu.
 
-1. **Docker Compose trên một VPS** (ứng dụng + CSDL cùng máy): `cp .env.example .env`, điền mật khẩu, `docker compose up -d --build`, đặt Nginx/Caddy phía trước để có HTTPS.
-2. **Không dùng Docker**: `npm ci && npm run build`, trỏ `DATABASE_URL` vào MySQL/MariaDB có sẵn (hosting, dịch vụ CSDL của nhà cung cấp), chạy `npm start` bằng systemd/PM2.
+- [Kiểm tra API của bản demo](https://ledgerly-beige-kappa.vercel.app/api/health)
+- [Kiến trúc, cơ sở dữ liệu và phiên đăng nhập](docs/ARCHITECTURE.md)
+- [Danh sách API, tham số và mã lỗi](docs/API.md)
+- [Lộ trình đọc mã và bài tập mở rộng](docs/HOC-TU-DU-AN.md)
 
-## Cấu trúc thư mục
+## 🧩 Giới hạn hiện tại
 
-```
-ledgerly/
-├─ server/                 Express API
-│  ├─ index.ts             Khởi động: nạp cấu hình, migrate, mở cổng, tắt êm khi nhận SIGTERM
-│  ├─ app.ts               Lắp middleware (header bảo mật, CSRF, giới hạn tần suất) và gắn router
-│  ├─ config.ts            Đọc và kiểm tra biến môi trường bằng zod
-│  ├─ db.ts, migrate.ts    Pool kết nối; chạy migration có khóa và kiểm tra checksum
-│  ├─ cli.ts               Lệnh migrate, create-admin
-│  ├─ auth/                Băm mật khẩu (scrypt), phiên đăng nhập, middleware requireAuth/requireAdmin
-│  ├─ routes/              Một file cho mỗi nhóm API: auth, transactions, budgets, goals, categories, reports, admin
-│  └─ lib/                 Validate (zod), truy vấn dùng chung, CSV, XLSX tự viết, giới hạn tần suất
-├─ shared/                 Mã dùng chung server + client: kiểu dữ liệu, tính toán ngân sách/dự báo, hằng số
-├─ db/migrations/          Schema SQL (0001_init.sql)
-├─ client/                 Giao diện React
-│  └─ src/
-│     ├─ app/              Vỏ ứng dụng, đăng nhập, theme, toast
-│     ├─ pages/            Mỗi trang một file
-│     ├─ components/       Hộp thoại giao dịch, thanh chọn kỳ, hàng giao dịch…
-│     ├─ charts/           Biểu đồ SVG tự vẽ (cột theo tháng, theo ngày, thanh danh mục, thanh tiến độ)
-│     ├─ ui/               Hộp thoại, xác nhận, ô nhập tiền, trạng thái rỗng/lỗi
-│     ├─ lib/              Gọi API, định dạng tiền/ngày, hook truy vấn
-│     └─ styles/           Biến màu (sáng/tối), thành phần nền, bố cục từng trang
-├─ tests/                  Kiểm thử tích hợp (chạy trên CSDL thật) và kiểm thử đơn vị
-├─ Dockerfile, docker-compose.yml, .env.example
-└─ docs/                   ARCHITECTURE.md, DEPLOY.md, API.md, HOC-TU-DU-AN.md
-```
+- Ứng dụng hiển thị tiền theo VND. Chưa hỗ trợ nhiều ví, nhiều loại tiền, giao dịch định kỳ hoặc đính kèm hóa đơn.
+- Người dùng cần liên hệ quản trị viên máy chủ khi quên mật khẩu. Chưa có luồng đặt lại qua email.
+- Mỗi tiến trình giữ bộ đếm giới hạn tần suất riêng. Khi chạy nhiều bản sao, các bộ đếm chưa đồng bộ.
+- Phạm vi thử trình duyệt được ghi nhận là Chromium. Cần kiểm tra thêm trên Safari và Firefox.
+- Chưa có giám sát vận hành hoặc kết quả kiểm thử tải cho môi trường thực tế.
 
-## Tài liệu
+## 👤 Tác giả
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): sơ đồ CSDL, luồng xử lý một request, mô hình bảo mật, các quyết định thiết kế và lý do
-- [docs/API.md](docs/API.md): danh sách endpoint, tham số, mã lỗi
-- [docs/DEPLOY.md](docs/DEPLOY.md): triển khai, HTTPS, sao lưu, nâng cấp, xử lý sự cố
-- [docs/HOC-TU-DU-AN.md](docs/HOC-TU-DU-AN.md): lộ trình đọc code và bài tập mở rộng có tiêu chí đánh giá
+**Nguyễn Quang Vinh** · [GitHub](https://github.com/NguyenVinh68)
 
-## Giới hạn đã biết
+---
 
-**Môi trường kiểm thử**
-
-- Bộ kiểm thử có 25 bài chạy độc lập và 81 bài tích hợp cần cơ sở dữ liệu thử nghiệm riêng. Xem hướng dẫn cấu hình `TEST_DATABASE_URL` ở phần [Các lệnh](#các-lệnh).
-- Để kiểm tra Docker, hãy dựng ảnh và thử khởi động với một cơ sở dữ liệu trống dành riêng cho kiểm thử. Không trỏ bộ kiểm thử vào cơ sở dữ liệu đang vận hành.
-
-**Phạm vi tương thích**
-- Chỉ thử trên Chromium. Firefox và Safari chưa được thử (đặc biệt ô chọn ngày và `<dialog>` trên Safari cũ).
-
-**Giới hạn thiết kế**
-- Bộ giới hạn tần suất lưu **trong bộ nhớ một tiến trình**: chạy một bản duy nhất thì đủ; chạy nhiều bản phía sau bộ cân bằng tải thì mỗi bản đếm riêng (cần chuyển sang Redis hoặc bảng CSDL).
-- **Không có quên mật khẩu qua email** (không có dịch vụ gửi thư). Người quản trị **máy chủ** đặt lại giúp bằng `npm run reset-password`; giao diện quản trị chưa có nút này.
-- Một giao dịch chỉ có một loại tiền (hiển thị VND); chưa có đa tiền tệ, giao dịch định kỳ, đính kèm hóa đơn, nhiều ví/tài khoản.
-- Danh mục đang có giao dịch không xóa được và chưa có thao tác "chuyển giao dịch sang danh mục khác" trong giao diện.
-- Người xem `401` ở tab Console của trình duyệt khi mở trang lúc chưa đăng nhập là bình thường: đó là lần gọi `/api/auth/me` để hỏi "tôi đã đăng nhập chưa".
-- Chữ số lớn ở trang Tổng quan tự thu nhỏ khi màn hình rất hẹp (dưới khoảng 340px).
-- Đây là mã **chạy được và đã kiểm thử**, chưa phải hệ thống đã được vận hành thực tế: chưa có giám sát, cảnh báo lỗi, kiểm thử tải, kiểm thử xâm nhập bởi bên thứ ba. Xem danh sách việc cần làm trước khi mở công khai ở DEPLOY.md.
-
-## Tác giả
-
-[Nguyễn Quang Vinh](https://github.com/NguyenVinh68)
+<p align="center"><sub>Ledgerly · Sổ thu chi cá nhân bằng tiếng Việt</sub></p>
