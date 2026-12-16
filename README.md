@@ -1,4 +1,4 @@
-# 💸 Ledgerly – Sổ thu chi cá nhân
+# Ledgerly – Sổ thu chi cá nhân
 
 <p align="center">
   <strong>Ghi nhanh giao dịch · Giữ đúng ngân sách · Theo dõi mục tiêu</strong><br>
@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7">
-  <img src="https://img.shields.io/badge/Express-5-24292F?logo=express&logoColor=white" alt="Express 5">
-  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" alt="Database MySQL">
+  <img src="https://img.shields.io/badge/React-19-149ECA" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6" alt="TypeScript 7">
+  <img src="https://img.shields.io/badge/Express-5-24292F" alt="Express 5">
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1" alt="Database MySQL">
 </p>
 
-<p align="center"><a href="https://ledgerly-beige-kappa.vercel.app"><strong>Xem bản demo ↗</strong></a></p>
+<p align="center"><a href="https://ledgerly-beige-kappa.vercel.app"><strong>Xem bản demo</strong></a></p>
 
-## 📖 Giới thiệu
+## Giới thiệu
 
 Ledgerly giúp bạn trả lời hai câu hỏi hằng tháng. Mình đã chi bao nhiêu cho từng danh mục và còn bao nhiêu để dành cho mục tiêu sắp tới? Bạn có thể ghi một khoản thu hoặc chi, kiểm tra ngân sách, xem biểu đồ theo ngày và xuất báo cáo.
 
@@ -22,21 +22,21 @@ Giao diện tiếng Việt hỗ trợ chế độ sáng và tối. Phông chữ 
 
 > Hãy dùng số liệu giả khi thử bản demo. Khi chạy kiểm thử tích hợp, luôn dùng cơ sở dữ liệu riêng vì bộ kiểm thử xóa các bảng trước khi tạo lại.
 
-## 🧭 Mục lục
+## Mục lục
 
-- [Tính năng](#-tính-năng)
-- [Luồng theo dõi chi tiêu](#-luồng-theo-dõi-chi-tiêu)
-- [Công nghệ](#-công-nghệ)
-- [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-- [Cài đặt và chạy](#-cài-đặt-và-chạy)
-- [Khu quản trị](#-khu-quản-trị)
-- [Cấu hình và an toàn](#-cấu-hình-và-an-toàn)
-- [Kiểm thử và đóng gói](#-kiểm-thử-và-đóng-gói)
-- [Triển khai và tài liệu](#-triển-khai-và-tài-liệu)
-- [Giới hạn hiện tại](#-giới-hạn-hiện-tại)
-- [Tác giả](#-tác-giả)
+- [Tính năng](#tính-năng)
+- [Luồng theo dõi chi tiêu](#luồng-theo-dõi-chi-tiêu)
+- [Công nghệ](#công-nghệ)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Cài đặt và chạy](#cài-đặt-và-chạy)
+- [Khu quản trị](#khu-quản-trị)
+- [Cấu hình và an toàn](#cấu-hình-và-an-toàn)
+- [Kiểm thử và đóng gói](#kiểm-thử-và-đóng-gói)
+- [Triển khai và tài liệu](#triển-khai-và-tài-liệu)
+- [Giới hạn hiện tại](#giới-hạn-hiện-tại)
+- [Tác giả](#tác-giả)
 
-## ✨ Tính năng
+## Tính năng
 
 | Khu vực | Chức năng |
 | --- | --- |
@@ -50,7 +50,7 @@ Giao diện tiếng Việt hỗ trợ chế độ sáng và tối. Phông chữ 
 | Quản trị | Xem thống kê, tìm người dùng, thay đổi vai trò và khóa hoặc mở tài khoản |
 | Nhắc nhở | Cảnh báo khi ngân sách gần hết, đã vượt hạn mức hoặc mục tiêu sắp đến hạn |
 
-### 🔄 Luồng theo dõi chi tiêu
+### Luồng theo dõi chi tiêu
 
 1. Đặt ngân sách tháng cho danh mục **Ăn uống**, chẳng hạn 2.000.000 đồng.
 2. Nhấn `N` để tạo giao dịch. Nhập `50k` cho bữa trưa và chọn đúng danh mục.
@@ -58,7 +58,7 @@ Giao diện tiếng Việt hỗ trợ chế độ sáng và tối. Phông chữ 
 4. Xem lại giao dịch trong **Báo cáo**, chọn khoảng ngày và tải bản Excel hoặc CSV.
 5. Khi để dành được tiền, ghi khoản đóng góp trong **Mục tiêu** để cập nhật tiến độ tiết kiệm.
 
-## 🧰 Công nghệ
+## Công nghệ
 
 - **React 19, TypeScript và Vite 8** dựng giao diện, kết hợp Wouter để điều hướng và TanStack Query để truy vấn dữ liệu.
 - **Node.js, Express 5 và Zod** xử lý API và kiểm tra đầu vào.
@@ -66,7 +66,7 @@ Giao diện tiếng Việt hỗ trợ chế độ sáng và tối. Phông chữ 
 - **SVG** vẽ biểu đồ ngày, tháng, danh mục và tiến độ.
 - **Vitest** chạy kiểm thử đơn vị và tích hợp.
 
-## 🗂 Cấu trúc thư mục
+## Cấu trúc thư mục
 
 ~~~text
 Ledgerly/
@@ -88,7 +88,7 @@ Ledgerly/
 └── docs/                     # API, kiến trúc, triển khai và bài tập
 ~~~
 
-## 🚀 Cài đặt và chạy
+## Cài đặt và chạy
 
 ### Yêu cầu
 
@@ -129,7 +129,7 @@ npm run dev
 
 Express chạy trên cổng `3000` và tự áp dụng migration trừ khi đặt `AUTO_MIGRATE=false`. Vite chuyển tiếp các yêu cầu `/api` tới Express. Mở [giao diện](http://localhost:5173), chọn **Đăng ký** rồi thử ghi một giao dịch. Có thể kiểm tra kết nối tại [API cục bộ](http://localhost:3000/api/health).
 
-## 🔐 Khu quản trị
+## Khu quản trị
 
 Với bản chạy riêng trên máy, có thể đặt `ADMIN_EMAIL` trong `.env` **trước khi đăng ký** tài khoản đó. Khi mở đăng ký công khai, hãy để trống biến này và cấp quyền từ máy chủ.
 
@@ -142,14 +142,14 @@ npm run reset-password -- user@example.com
 
 Lệnh đầu tạo hoặc nâng quyền quản trị viên. Lệnh thứ hai đặt lại mật khẩu và thu hồi các phiên của tài khoản được chọn. Nhập mật khẩu ở lời nhắc ẩn.
 
-## ⚙ Cấu hình và an toàn
+## Cấu hình và an toàn
 
 - Máy chủ băm mật khẩu bằng scrypt, lưu phiên trong cơ sở dữ liệu và kiểm tra CSRF với yêu cầu thay đổi dữ liệu.
 - Giữ `DATABASE_URL` và mật khẩu ngoài Git. Dùng HTTPS khi triển khai để trình duyệt gửi cookie có cờ `Secure`.
 - Đặt `TRUST_PROXY` theo số lớp proxy thực tế. Điều chỉnh `DB_POOL_SIZE` theo giới hạn kết nối của cơ sở dữ liệu.
 - Tệp JSON, CSV và Excel có thể chứa lịch sử thu chi cá nhân. Chỉ lưu ở nơi người sở hữu có quyền truy cập.
 
-## 🧪 Kiểm thử và đóng gói
+## Kiểm thử và đóng gói
 
 | Lệnh | Mục đích |
 | --- | --- |
@@ -164,7 +164,7 @@ Lệnh đầu tạo hoặc nâng quyền quản trị viên. Lệnh thứ hai đ
 
 [Xem kết quả trên GitHub Actions](https://github.com/NguyenVinh68/Ledgerly/actions/workflows/checks.yml)
 
-## ☁ Triển khai và tài liệu
+## Triển khai và tài liệu
 
 ### Vercel
 
@@ -184,7 +184,7 @@ Với Docker Compose, điền cấu hình trong `.env` rồi chạy `docker comp
 - [Danh sách API, tham số và mã lỗi](docs/API.md)
 - [Lộ trình đọc mã và bài tập mở rộng](docs/HOC-TU-DU-AN.md)
 
-## 🧩 Giới hạn hiện tại
+## Giới hạn hiện tại
 
 - Ứng dụng hiển thị tiền theo VND. Chưa hỗ trợ nhiều ví, nhiều loại tiền, giao dịch định kỳ hoặc đính kèm hóa đơn.
 - Người dùng cần liên hệ quản trị viên máy chủ khi quên mật khẩu. Chưa có luồng đặt lại qua email.
@@ -192,7 +192,7 @@ Với Docker Compose, điền cấu hình trong `.env` rồi chạy `docker comp
 - Phạm vi thử trình duyệt được ghi nhận là Chromium. Cần kiểm tra thêm trên Safari và Firefox.
 - Chưa có giám sát vận hành hoặc kết quả kiểm thử tải cho môi trường thực tế.
 
-## 👤 Tác giả
+## Tác giả
 
 **Nguyễn Quang Vinh** · [GitHub](https://github.com/NguyenVinh68)
 
